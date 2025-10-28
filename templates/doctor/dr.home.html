@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Homepage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #2a5d84;
+      color: white;
+      padding: 15px 30px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    /* Layout wrapper */
+    .content-wrapper {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 60px); /* subtract navbar height */
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: #e8f1fa;
+      width: 250px;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .sidebar .btn {
+      padding: 12px 20px;
+      width: 100%;
+      font-size: 16px;
+      background-color: #2a5d84;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar .btn:hover {
+      background-color: #1f4563;
+    }
+
+    .logout-btn {
+      background-color: #d9534f;
+      margin-top: auto;
+    }
+
+    .logout-btn:hover {
+      background-color: #c9302c;
+    }
+
+    /* Main dashboard area */
+    .dashboard {
+      flex: 1;
+      background-image: url('https://images.unsplash.com/photo-1588776814546-badbc1b28b6d?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .quote-box {
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 600px;
+    }
+
+    .quote-box h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .quote-box p {
+      font-size: 18px;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .content-wrapper {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .sidebar-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .sidebar .btn {
+        width: auto;
+        padding: 10px 15px;
+        font-size: 14px;
+      }
+
+      .logout-btn {
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      .dashboard {
+        padding: 20px;
+      }
+
+      .quote-box h2 {
+        font-size: 22px;
+      }
+
+      .quote-box p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    Doctor Portal
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-wrapper">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-buttons">
+        <button class="btn" onclick="window.location='/managepatientrequest'">Patient Request</button>
+        <button class="btn" onclick="window.location='/registerView'">Register</button>
+        <button class="btn" onclick="window.location='/vediocallView'">Video Call</button>
+      </div>
+      <button class="btn logout-btn" onclick="window.location='/'">Logout</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+      <div class="quote-box">
+        <h2>“Wherever the art of medicine is loved,<br>there is also a love of humanity.”</h2>
+        <p>— Hippocrates</p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
+

@@ -1,0 +1,41 @@
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-box">
+      <h2>LOG IN</h2>
+      <form  method="post">
+        {% csrf_token %}
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter admin username" required />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" required />
+        </div>
+        <button type="submit">Login</button>
+        
+        <p id="error" class="error-msg"></p>
+        
+      </form>
+       
+   
+     <div class="aaa">
+          <a class="aa1" href="/registerView">Register</a>
+        </div>
+   </div>   
+  </div>
+ 
+
+  <script src="script.js"></script>
+
+</body>
+</html>

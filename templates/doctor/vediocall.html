@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Schedule Video Call</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0d1b2a, #1b263b);
+      color: #f1faee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 40px 30px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #a8dadc;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+      color: #f1faee;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-bottom: 20px;
+      outline: none;
+      background-color: #1d3557;
+      color: #f1faee;
+    }
+
+    select:focus, input:focus {
+      border: 2px solid #457b9d;
+    }
+
+    .btn {
+      width: 100%;
+      background-color: #2a9d8f;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #21867a;
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #adb5bd;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px 20px;
+      }
+
+      .container h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Schedule a Patient Video Call</h2>
+
+    <form action="#" method="POST">
+      <label for="patient">Select Patient</label>
+      <select id="patient" name="PATIENTID" required>
+        <option value="" disabled selected>-- Choose Patient --</option>
+        {% for i in c %}
+        <option value="((i.id))">{{ i.fullname }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="meet-link">Google Meet Link</label>
+      <input type="text" id="meet-link" name="link" placeholder="https://meet.google.com/xyz-abcd-efg" required />
+
+      <button type="submit" class="btn" onclick="window.location='/vediocallView'">Schedule Call</button>
+
+      <div class="note">Make sure the link is accessible to the patient.</div>
+    </form>
+  </div>
+</body>
+</html>

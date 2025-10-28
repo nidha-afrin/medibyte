@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Dashboard</title>
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f8fb;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #007bff;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Layout */
+    .main-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #ffffff;
+      padding: 1rem;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .sidebar-btn, .logout-btn {
+      display: block;
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background-color: #e9f1fa;
+      border: none;
+      border-radius: 5px;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .sidebar-btn:hover, .logout-btn:hover {
+      background-color: #d0e6f8;
+    }
+
+    .logout-btn {
+      background-color: #ffe6e6;
+      color: #b00020;
+    }
+
+    .logout-btn:hover {
+      background-color: #ffc2c2;
+    }
+
+    .content {
+      flex-grow: 1;
+      padding: 2rem;
+    }
+
+    /* Medical Image Section */
+    .hero-image {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      height: 300px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+      margin-top: 1rem;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7);
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        position: absolute;
+        top: 60px;
+        left: 0;
+        height: calc(100% - 60px);
+        z-index: 1000;
+      }
+
+      .sidebar.show {
+        transform: translateX(0);
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-text {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('show');
+    }
+  </script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🏥 MediCare</div>
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+  </header>
+
+  <!-- Main -->
+  <div class="main-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <button class="sidebar-btn" onclick="window.location='/uploadView'">Upload</button>
+        <button class="sidebar-btn" onclick="window.location='/usermanageView'">user</button>
+        <button class="sidebar-btn" onclick="window.location='/viewcomplaintsendreplyView'">complaints</button>
+        <button class="sidebar-btn" onclick="window.location='/viewfeedbackView'">feedback</button>
+        <button class="logout-btn" onclick="window.location='/'">Logout</button>
+      </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+      <h1>Welcome to MediCare Dashboard</h1>
+      <p>This is your centralized hub for managing medical data, appointments, and patient records.</p>
+
+      <!-- Medical Image Banner -->
+      <div class="hero-image">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUQEhITFRUQFRASEhAVEBUQFRAQFRUWFhURFRYYHSggGBolGxUVITEhJSkrLjEuFx8zODMtNygtLisBCgoKDg0OGhAQGy0lHx0tLS0tLS0tKy0vLS0tLS0rLS0tLS0tLSstLS0tLS0tKystLS0tLS0tLS0rLS0tLS0rLf/AABEIALcBEwMBIgACEQEDEQH/xAAcAAABBAMBAAAAAAAAAAAAAAAAAQQFBgIDBwj/xABJEAABAwICBgcEBwQHCAMAAAABAAIDBBEFIQYSMUFRYQcTIjJxgZFCUqGxFDNigpLB0RYjU3IVQ1RzwtLhF4Oyw9Pi8PEkk6L/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAQIDBAX/xAAtEQEBAAIBAgUCBQQDAAAAAAAAAQIRAxIxEyFBUWEEkQUiMoHwFEJx0TOhsf/aAAwDAQACEQMRAD8A7YhCEAhIXLEygIM0JtJWsG0j1UfVaSQM70jR4kIm0yhU2fT+mBs1+seDQXfJRVd0kBmyCY/7sj5rfh5eydUdGLkmuFyJ/SlI42ZTP88ltZpzWuzFG4/eCvhZJ1x1nWS3XLGacVY71HIPintP0igZSRSM8W2TwsjrjoyFWsN0vgltZ1vHJT8FU14uCD5rFxs7tSytyEIUUIQhAIQhAIQhAIQhAIQhAIQhAIQhAIQhAIQhAlkJUINE1U1u0hQuI6UwRd6Ro81TG4PiFVnLL1bT7LdvqpXD+jyEHWkvIeLyXLp04zvfsxu3sa1nSMwnVhjklP2Wm3qmDsXxSo+rhEYO95ufQK/0eAwxizWNFuSkGU7RsCdeM7Q6b61zKPRKumznqnC/ssGqn1L0bQ7ZC953lziV0MAcEKeLkvRFfw7RSCEWawDyT1+Exn2R6KRcUrQsW2rpDfs9Fe+o30W4YXG3Y0eiknuSNCbXRg2jbw+C01GGxuGYafEBSj3LExgoaVGu0WiObG6p4tyUdSSyUz9XWNuavb4xuULiuEa3aC3M72rNxSmE4oJBnt3hSoKodI4xu8NqttLU6zQVMpoxp+haWvS9YstNqFrbIstZBkhY66XWQKhF0XQCEIQCEIQCEIQCEIQCEIQCEIQNWABbgtZcNyGtUGZCLrEuWIkKDYStetdBcUNIQZhoSOPBI5wSNjQZNaUj3oflvUNiWkcFPnJIB5qyW9hLhK54C5njHS9TsuIml547AqjiXSlUyd1rWhdJw5VnrjuesCdqxlmZsLh6rzjVad1hFhKRyGSjP2rq73653qteD8s9bvmIW1zqkKdwqbsgLzT+1tX/ABSpGj6RKyPab2WrxbmtpMtV6TkesoyFwfAekGpqKiOKSTq473cW5k8s12Sk0hpdUDrW+eS4ZY9N06S7SznALFme9N24rTu2Ss/EFsjmiOyRp+8FlW/UWJeb5LLVB2OHqseqI2IMjdKXW2oAK1PB2nYg2iVK2Ra43jgsnvAQbA9LrptGL53Wwx80G7WRdaHushjjwVDi6LrQHFKZLINyFq6xK2S6DYhJrIQcMpel9w70d+d1IRdMTN8Z9U1qujKP2SRyUPVdHT27M16erivo5dOS1wdLUHtNcn8XSxSnbrD0XMZ9EJG7WFahoseY8k1xLrN1tvSXSuOTreKfs08pLX11xgaHvOxwRJojOBv8ir0cVN5O2UumcEp1Y7uPKye1GLljS85AZ5rnmgOBCBhe43e4793JOdOKmfq9SNpN94F1m8ePVqJ1X1RWmPSU8XjiNt11zKqrpqp+ZfI4+yAXH0CvOjvRlNUWnqSAwm/V63aI5kbF1rAsFoqRobHExh3kAXJ4k7Srlnjj5QmNvdwnB+juvnzEOoD7Uh1fhtVqw3oemcf382qPsC/zXZ21se4hbBVNO8LleWtzGOZxdD9I0duSVx/mDfkFD490WxRQyTMkI1GlwBNxkN912QyNKq3SHIPoUobtLSAPFTHLK2Qskjz7oxgD655Yx4bqmy6TQdDDLXlqXk8GgBVXo2hdFW9W67S4DavQdLEQAdq6cvVhdM46yc0ouh2Nj2v65/ZINhvHC66IMGhDAzqm5C17KSEx3tWElSdgB8Vwtt7uiMZgFPsLBdYv0WpzsuPAlS8TG7SRdberCgrMmjTQf3csg+8Vn/QdS3uVT/Am6nZLDJu1Zsa7igr/AFWIM2SNf4tCGYxWtydCx1ttrhWF4ctQkDMjtQQ7NJ7fWUz282kFOodJKV21xZ/O0hSN2HaB6JlV0ULstQEnkinUcscmbJGuHJwTjqyFX5dFYzm0lh4g2+S1fRa2D6uTrGj2XdrL5oLE6LeSsWTE7lCQaTMv1dTG6J2zW9knx3KdjI1Q5hDm8RmiMjJyWoC5u5bBLyWuWW+QHmg2AtSkALWyFoTStxCCM6r5Gg+7rC/orJsbzIdyE1bisHv/AP5KE1U2yGpLyctElC4c07q8P3jLmE3ZVvjyeNZvvDaFFNJKEHa0eiZT4JG7a1WWB7H9ppB5LN0IQUibRoey4jzTOXBZm911/FX99KE3kpVRxzGcSqqQ2Lbi+RCi6vpAmADRH65rr2MYM2ZtnALnekmgch7UQvbcMl6MOTG93O4q8OkWrGQZYcFtp+kicHWfE0gbQQmh0Oqv4Mq1yaHVm6CT0C6fl+GdLH/tMhOfUuvwBsFN6EYrU1znTmWCGAEtERcesy33VDk0ErbXEDs/C/zVi0Dp6umDoJ6KQsGYk7Ppmc1y5Na/K1j8upNhcNlREfFwTTFsKfOzU66DdteoCXF4mntU0w56jT8kjseowCS12Xs6guuEtldLicVGhTvpMNRHLADGLPGvbWHLJXqnyABezyeFSKCsgmZrxs45ENB8EtNMx7A9sbcyRY6oII3HJbzud/V6M4zGdl/a8e838QWVxxb6hUWOxy6qIeLh/kTuPC3P2Cm83/8AYubS2vjHL8QWuOmO0nyuFXP2fm3NpvUn/Am9Tg9UO6ym82vPyCKt7ae2YWVn8LqgOgqW95lKPETN/wAKzip6txsxlIfB8v6ZIaXqRz9zc0kMB2uBJVM/o+v/ALPTHwqZAl+iV39ki8q2QIaXjq+XwWJi+z8FTGUlVtfSW5trpD+YTiCie4X6mTxFXIfk9NmllZC4m+Y5WW3q3c/RVl2EO9yfyqZv+omsuEO/h1XlUv8AzmU2aWWpw0SAiRutfkoWLDailfrU4c+MntQncOLb71DzYHK7Yasf75zv+aVjFghHedUO8XPPycU3FkX4uyDrWv3mmwtzWiadt83MA4l7R+apc8FLGC6aNzGttd8kcoaLmwu52WZy2p7SYPTSt14oYntOxzY2vF/FNmj7SbEAKd7KaogZM6zWvfM1oYCe0/fmBew4rm1ZgkUcbnmWkqH2LnFzjPK87zrXuPILoB0Ujcc4beAawKCxWpp6YPgZE6J57LpH00huOLCG9vyK6Y55a1P+mbMd7cyikmIvHNLG3O0esXBljYtBO690K6U0MwaBBhdRJH7Mrw2N0lzcuLXEEXN9oQunXze//h08X827QQm81MCtVJiAd2Xdl3Ap7dcRBVFAWnWaSw8RsPiFnDiZbZswtweO6f0UyQmtRRBwy37jmCpobAbi4zC0yKMdRyw9qJzWjfHI+zT/ACnaFH6VaXijg600s0zt4h1XtZ9pzgch5IJOdyWAAqE0O0mjxOn+kRtLC1xY+MkEscM9o23BB81M6hCIfsiCz6kcE2imKcMlRSmALW6mHBOA5ZXQRk2HsO1o9FD1+j8TvYHorUQm1QzJBynVNFVGM/VzZxncHb2p/URaxdFG7V64F4I9h43+BU3pPhLKiMsdlbNrhkWu3EFVD6caFgik1p5pCQyCFjnOdwBNiSbcl6sb14/LlfKhjMQjzs14TmLSOdn1tO7xGaWClx6oH7mnhpI93XPGtbw7RHm0LZ+wONPzfiMLTwa0n5MC5eHJ/dHTq+D+j02i9pz2eIIU/RaVMd3ZWnxIVNf0cYwNmIwu5Oj/AFYU2l0LxmPMxUVRbhqtcfA6rLHzU6J6ZQt+HUIsWa7aGnwKcw1UXu2vyXGX1UtOQKykq6K+XXtcZYL83ZhvxU1T1VWDaKZkwABsRZ2qcweYPEcDsUywyx8yWV0j6NGe7I5v3vyKX6LKO7KHfzD9FQWaTVDMpac+Lc0+ptM4djtZh5ghY21qrgaWRw/eEWHsN9rxWDcTazJzHst9m4+CjaPSSN/dlB8wVJR4nf3SiN8WJxu2Pb4XzW6WqaBckfqmUnUv70Y8bBZUlHA06zdu4EnLwugkDa2zatWqPdTaWCa5McjSD7JHwuFr+kTNNpGNtn2g7Zbkgr2nhBj1PZBDiPeeLhjfUk+QTrQ1jo6Nji6xe57gDvubD4AKGryaqQ2vqNJaw7dZ3tyeQyCtVBAGBhks0NAbHGfZAG081Gr203/SZm7Y78wUn9Kt9pjm+LbqQbMDsIPmjI7QqyZjFYvfCVODTM90eiECVdE1/I7iEy+lSQ5SAubucNql0j2AixFxwKoZHFG5Boc4ncAMvFbD1jtpDBwGbvVZxUTG91obfhktojHBQNfoUe9useJ7R+KoGmmiVfruqsPkaQG9qjdl1nHVdsJ5H1XS7IWsb03yHIuiWsMb6oTxNgdJIw9U1hYGOa3VNwdhyXT9QEXG/eivwqOXtEAP2a4GfgeIUI9k1MfsnZvaf0K7XHDk/R5X2c7lce6Z6lAjTejxVj8ndk89h8CpCy45Y3G6rcsvZqAKzBWdkaqypLrCQLZqrFwQVDTKcwxCYAlsTw6QNzJZquBy32JB8lF6NaQUj5HTwviMkga14cQ14DfZBOwcQrpXU4cCCAQQQQRcEHaCuV6SdGsTnGWCXqTe+q/No5B9w5o8brvx3Czpy8nPKXe46tT42z2wW8yCW/iGSlIJmvF2uDhxBBHwXm7EKeuw8hrqiRl+65k2u13kbkedkkWnGIxZtqL83RtufNXwN/pp1+8elwFhNK1gu4gAbybBecG9KWK7Otb46rVpqNPsQkzdUMvx6tpI80/p8veL4kd6xHHGOBjY0SAgh2sOwRvuLEuHgFyrFJI6B5ewxDrH91oDDG217MaLnVDgDYndsCrlK3Fq6wjdUSB2QLbRsP3nWHxV30L6JnMeJ8Qe17gQWwNcZBl77zt8B6rWMx4+9/Zm7y9HQMOp2zQxyOaLyMa7ZxF7rVU6Nwv2tHop0NtkN2wcEWXldVKqtBojm0WPEZKPfolPH9VM8cta4+K6JZGqppd1zjUxCLe14HEWWxmkdQz6ynPi03V/kY2xJsAMyTkAOJTGF0EwJY5jgNtt3krqm0BhekrJXiNrZA92xuqR4m/BZ41XmV30aNxy+vkBvqN/hg8StWM1zY39RTNAmkFnPt9VHvJ5pxheDHqrMJAN+2e8952vPNRfk7wWJsfasMhqtbfut/VSk745BZ7b/kqfJonKzOOaQfeJ+axbFXR+2Hjm3P4JvSa2srsJi2skez72XxWP0Gob3J2uHBwUG3GZ2/WReYK3xaRR+0HNPMH5puGqmB9L91n4v9EiZDGo/wCJ8UJuGqr56aKDifwuWDumqh+1+Arzt2ea2shvsY8+DSto9Bf7bKHg/wDCVO6M9JVFWF4a/U6sNJ1wRra19mXJebqbBJ392A/ec1nzK6f0XaJuifK6obSObI1ga14Mxa5pJvbVtsPHcs8lsx3Fxkt83YP2kpP7RH6kfkk/aaj/ALTF+NMKXA6ZuxkA/u6SNnxIKk4KSEbAT5AD0AC4TLlvt/P3bswOqKvimGtFIyRpzDmODgRe17jmt72BwsQCDtBzSRNAFmgAcALLJehzQOIYIR2osxvYdo8Dv8Ewpa98ZttA2sdu/RWuWQNGs4hoG1xIaB5lVbFtJMNc7UNTG6TYDEetIPBxbdvqV6+LLLP8tx3+zlljJ5y6TVHiLJMr2d7p/LinqpUkjQLlwA4kgDxW7DdLIxLHB1rZOscGAA6xaTv1hlbxTL6TKzeCTl15Vb1pqp2xtL3kNa3Mkrcqdp8S50ERdZrusdq3t1kg1bDybr5c+S8uGPVdOtuokZKmacXjHVsPdJF5HDjY5NHqVC4pomJx2yS7cXEv+asNNh7XtDmvdquzHbPp4pyMMY3MudYbbvNk6rOxpzDGJ/8A5kTHWLbAOBAcDlvBUrWaPUjm3NPGP5AYv+AhQelzoGVrZI5SGh1i0suBbLskbR5KXfikRZ2Z49m94YfR9iplezpIrlDovRGZ4Mb8ibATyj/EnWOYDSRQPLIQCBk5z3yEG4z7biovR+t1qmbtMAa52ZkaBt3EnNOdLK9hgexs8RcdUBolDye0PdvuU3fdrUXvQaRha5jbBsbWizexY8Bq+atXWPb3XBw912R8nD8wVSOjWla6Bz45wXuI1m6ttXLZY7fFW0uezvtuPebmPMbQkrnl3SFJWteS3Nr296N2Thz5jmE5VTx+raxsczHAPa7suHu2JIPLIevNWSiqRJGyQbJGtd4XF7LVnltmU4WL3AAkkADMkmwA4kpbrj/TJpm+OZtDC63Vhsk1jte7NrD4NsbfaHBXDC5XRbpI9JWlTwy0QJgHeeP6x/AjbqD4+i5B+09QJhLHK9rmnslptbl4cti04ljM8nfcc8rXTSnhsbnavXj+SajnZ1O09F1dHWazHm0zf3k13XdOL2u3kLi43X5rqrWgCwFgMgOAXGOh7RqR04rTdscWsGnZ1jy0t1RysTddoXl5JjMvyukt9SWWDoxwWxC5qayUjTtATKbBo3bgpZIQggDo9HwQp7VQppdqtB0fUjf6seifRaH0rf6pvop6aZrM3Oa3xcB81H1GPwM9ou8Bl6mwXSTK9mdxjFo/A3ZE30CeRUEbdjQPJVXEOkOBmTSy+zaZT+Fmz1VaxHpIc7JnWHw1YG+ou5ejD6Pmz7YsXlxnq6nLqMGs4taBtc4hoHmVFT6T0re690p3dTG6UH74GoPNy5BPpFUSm7WNB3PLTK/8b7oZhldU7TK4HiSG+gyXqx/Denz5MpHG/VY9p5ugYl0gFmTIYo9udRUta4cxFCH3/EFVcR09nfkax4Hu0lKyEeBfOXu8xZLh/RvM7N5a3/zkrLQdG8Dc3uLvgFvX0fF67/b/AGz18uXbH7+TmtVWiU6zoHTO3PqqiWr9GkhoT+hp62TsxgsbwiiEQHm0X+K67RaMU0XdiblvIv8ANS0cDRkAB5Jl+JYTyww+6+DyXvlr/DlVFoJPJnITfi51z+ZVswDQ1lO9shN3NzBA2eZVtAQvLy/iHNyTpt1PhrD6XDG7u7fn+aIql0iYKamns2+tGddhabOa4bHNPFW4hYPbdeOW43ceizbhWB9INVRO6udvWtBsXtFnZe+w7TzyPNWfEOkynqI9Vus0kcN/NpIPprKxaS6E01Xm9mq/dIzsu/1XOMW6LalhJglbIPdeNU+Fxku/Vx595qsaynZB4vPHI9pEjdvtXjPo6xTmojGpkQfO6ia7RmviydSvtvLCCPgoWeklbthlaf7kn8ky4sMu1bx5Mp6HGG0TuscfH5p5V0LrefGyg2xyD2X/AP1H9FvjhedkUrj/AHR/yqeBPdfFvs6JoFiraZx1pWN2H6wEi3IZq8Yv0pUULMndY+3dbx8NvrZcVpcArJcm00pB964HxKsuEdGVVIQZSyIcB23forcOOd6xvKsKrSWbEZwGNLGONiSLOf8AZa0ZAep257x3XCY9SGNnusaPQKt6LaFQUlnAFz98jsz5cFbmtXLkzmXlO0WTTO64f0w6LPjqHYg1pdFNq9ZICXdVIAG/vG7mkAWcMtxF7E9vIUBpJQyTMdG1xaHAg23g7QeScWfRlsym48xzNBIN9itPR/gTq6qbGGnq2WdNJbJjOF+J2Afopup6LiHZa2rfug2H6hdE0UojTxCFsbYw3OzW6ocd7jxPMrrnyyzyTGWLfSwMjY2ONoaxgs1oFgAt10xicU5aV5m21F1iEIFugFY3ShBkhCEHCpccrJT2Tq39xmfq65Sw6NVc5u4Pdfe8k/NdlpcGhj7sbR5J82EDcvq38RmP/HhI8f8AT539WX2cqoOjeQ5yOA5f+lY6Do9p2Zuu4+iuoalsvNn9dz5/3fZ0n03HO83/AJRNHo/BH3Y2+NrlSTIQNgC2oXluVy713mMnYgalslQopEJUIEQhCASEJUINbgtD405IWBCgZvpwm8lA07Wj0Ulqo1UEOcLZ7jfwhZtw5o2NHoFKaqNVAxZSDgnMcAC3BqyAQI1qyslQgSy1PYtyEDUxBYiEJ0Qk1UGDGLPVSgJQgSyCFkgoNaUJbJQECoQhBmhCFQIQhAIQhAqEiECoSIQCEIQCEIQIUllkkQY2SWWdkllBjZFlkhAlkWS2S2VCIS2SIBIlQoESLJIgRCVCAQhCAQhKgEIQgyQhCoEIQgEIQgEIQgEIQgEIQgEIQgEIQgEIQgEIQgEIQgEhQhAiEIQCEIUCIQhAqEIQCEIQCEIQf//Z alt="Medical Theme" />
+        <div class="hero-text">Your Health, Our Priority</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
